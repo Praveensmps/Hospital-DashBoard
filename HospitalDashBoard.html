@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Management Template</title>
+  <style>
+    /* -------------------- Reset & basics -------------------- */
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #2563eb; /* blue */
+      --success: #10b981;
+      --danger: #ef4444;
+      --glass: rgba(255,255,255,0.6);
+      --radius: 10px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg);color:#0f172a}
+    a{color:inherit;text-decoration:none}
+
+    /* -------------------- Layout -------------------- */
+    .app{
+      display:grid;
+      grid-template-columns:260px 1fr;
+      gap:24px;
+      padding:28px;
+      min-height:100vh;
+      align-items:start;
+    }
+    @media (max-width:900px){
+      .app{grid-template-columns:1fr;padding:16px}
+      .sidebar{display:none}
+    }
+
+    /* -------------------- Sidebar -------------------- */
+    .sidebar{
+      background:linear-gradient(180deg,#ffffff, #f8fafc);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+      height:calc(100vh - 56px);
+      position:sticky;top:28px;overflow:auto;
+    }
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+    .brand .logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#7c3aed);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .brand h1{font-size:16px;margin:0}
+    .nav{margin-top:8px}
+    .nav a{display:flex;gap:12px;padding:10px;border-radius:8px;color:var(--muted);align-items:center;margin-bottom:6px}
+    .nav a:hover{background:var(--glass);color:var(--accent)}
+
+    /* -------------------- Main -------------------- */
+    .main{
+      display:flex;flex-direction:column;gap:18px;
+    }
+    .header{
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .search{display:flex;gap:12px;align-items:center}
+    .search input{padding:10px 12px;border-radius:8px;border:1px solid #e6eef8;background:white;min-width:280px}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid #dbeafe;color:var(--accent)}
+
+    /* -------------------- Dashboard cards -------------------- */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.cards{grid-template-columns:1fr}}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+    .card .title{font-size:13px;color:var(--muted)}
+    .card .num{font-size:22px;font-weight:700;margin-top:8px}
+
+    /* -------------------- Table -------------------- */
+    .panel{display:flex;gap:16px}
+    .table-wrap{flex:1}
+    table{width:100%;border-collapse:collapse;background:transparent}
+    thead th{background:transparent;text-align:left;padding:12px 8px;color:var(--muted);font-size:13px}
+    tbody td{padding:12px 8px;border-top:1px solid #f1f5f9}
+    tbody tr:hover{background:rgba(37,99,235,0.03)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px}
+    .pill.green{background:rgba(16,185,129,0.12);color:var(--success)}
+    .pill.red{background:rgba(239,68,68,0.08);color:var(--danger)}
+
+    /* -------------------- Forms and right column -------------------- */
+    .right-col{width:360px}
+    .small-form{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.04)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"], input[type="email"], select{width:100%;padding:10px;border-radius:8px;border:1px solid #eef2ff;background:white}
+    .form-row{margin-bottom:12px}
+
+    /* -------------------- Footer -------------------- */
+    .footer{color:var(--muted);font-size:13px;text-align:center;padding:18px}
+
+    /* small utilities */
+    .flex{display:flex;align-items:center}
+    .space{flex:1}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">HM</div>
+        <div>
+          <h1>HospitalMgmt</h1>
+          <div class="muted" style="font-size:12px">Admin Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#">🏠 Dashboard</a>
+        <a href="#">🧑‍⚕️ Doctors</a>
+        <a href="#">🧾 Patients</a>
+        <a href="#">📅 Appointments</a>
+        <a href="#">💊 Pharmacy</a>
+        <a href="#">⚙️ Settings</a>
+      </nav>
+
+      <div style="margin-top:18px">
+        <div class="muted" style="font-size:13px;margin-bottom:8px">Quick Links</div>
+        <a href="#">+ Add patient</a><br/>
+        <a href="#">+ New appointment</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <div class="search">
+          <input type="text" placeholder="Search patients, doctors, id..." />
+          <div class="muted">📍 Namakkal</div>
+        </div>
+        <div class="actions">
+          <button class="btn secondary">Import</button>
+          <button class="btn">Add Patient</button>
+        </div>
+      </div>
+
+      <section class="cards">
+        <div class="card">
+          <div class="title">Total Patients</div>
+          <div class="num">1,254</div>
+          <div class="muted" style="font-size:13px;margin-top:8px">+24 today</div>
+        </div>
+        <div class="card">
+          <div class="title">Appointments</div>
+          <div class="num">68</div>
+          <div class="muted" style="font-size:13px;margin-top:8px">Next: 11:00 AM</div>
+        </div>
+        <div class="card">
+          <div class="title">Available Beds</div>
+          <div class="num">14</div>
+          <div class="muted" style="font-size:13px;margin-top:8px">ICU: 2</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="table-wrap card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <h3 style="margin:0">Recent Patients</h3>
+            <div class="muted">Showing 10</div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Doctor</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#P-1001</td>
+                <td>Ramesh Kumar</td>
+                <td>34</td>
+                <td>Dr. Anita</td>
+                <td><span class="pill green">Checked-in</span></td>
+                <td class="muted">View</td>
+              </tr>
+              <tr>
+                <td>#P-1002</td>
+                <td>Meera S</td>
+                <td>28</td>
+                <td>Dr. Raj</td>
+                <td><span class="pill red">Under Observation</span></td>
+                <td class="muted">View</td>
+              </tr>
+              <tr>
+                <td>#P-1003</td>
+                <td>Karthik</td>
+                <td>46</td>
+                <td>Dr. Priya</td>
+                <td><span class="pill">Discharged</span></td>
+                <td class="muted">View</td>
+              </tr>
+              <!-- Repeat rows as needed -->
+            </tbody>
+          </table>
+
+        </div>
+
+        <aside class="right-col">
+          <div class="small-form">
+            <h4 style="margin-top:0">Add New Patient</h4>
+            <div class="form-row">
+              <label>Full name</label>
+              <input type="text" placeholder="e.g. S. Praveen" />
+            </div>
+            <div class="form-row">
+              <label>Age</label>
+              <input type="text" placeholder="Age" />
+            </div>
+            <div class="form-row">
+              <label>Doctor</label>
+              <select>
+                <option>Dr. Anita</option>
+                <option>Dr. Raj</option>
+                <option>Dr. Priya</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn" style="flex:1">Save</button>
+              <button class="btn secondary" style="flex:1">Reset</button>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="small-form">
+            <h4 style="margin-top:0">Today Summary</h4>
+            <div style="display:flex;gap:12px;justify-content:space-between">
+              <div>
+                <div class="muted">New</div>
+                <div class="num">24</div>
+              </div>
+              <div>
+                <div class="muted">Discharged</div>
+                <div class="num">6</div>
+              </div>
+              <div>
+                <div class="muted">Pending</div>
+                <div class="num">12</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="footer">© 2025 HospitalMgmt • Built By Praveen</div>
+    </main>
+  </div>
+</body>
+</html>
